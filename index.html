@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jiya's Live Age — Glossy Gold</title>
+  <meta name="color-scheme" content="dark">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap');
+
+    :root{
+      --gold:#ffd700;
+      --gold-soft:#fff3b0;
+      --velvet-1:#800000;
+      --velvet-2:#4d0000;
+      --velvet-3:#1a0000;
+      --panel-bg:rgba(70, 0, 0, 0.55);
+      --ring: rgba(255, 215, 0, 0.85);
+      --shine: rgba(255,255,255,0.75);
+    }
+
+    /* ===== Page ===== */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(80vmax 80vmax at 20% 30%, var(--velvet-2), #0000 60%),
+                  radial-gradient(90vmax 90vmax at 80% 70%, #3a0000, #0000 65%),
+                  radial-gradient(circle at 50% 50%, var(--velvet-1), var(--velvet-3) 65%);
+      background-color: #0a0000;
+      animation: velvetGlow 14s infinite alternate ease-in-out;
+      overflow: hidden;
+      font-family: 'Cinzel', serif;
+      color: #fff;
+    }
+
+    /* ===== Background Animation ===== */
+    @keyframes velvetGlow {
+      0%   { filter: saturate(1) brightness(1); }
+      50%  { filter: saturate(1.2) brightness(1.05); }
+      100% { filter: saturate(1) brightness(0.95); }
+    }
+
+    /* ===== Starfields / Particles ===== */
+    .stars, .dust {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    .star, .speck {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .9;
+      will-change: transform, opacity;
+    }
+    .star{
+      background: radial-gradient(circle, var(--gold), #0000 70%);
+      filter: drop-shadow(0 0 6px rgba(255,215,0,.8));
+      animation: twinkle 6s infinite alternate ease-in-out;
+    }
+    .speck{
+      width: 2px; height: 2px;
+      background: radial-gradient(circle, #fff, #0000 70%);
+      animation: drift 18s linear infinite;
+      opacity:.45;
+      filter: blur(.5px);
+    }
+    @keyframes twinkle {
+      from { opacity: .25; transform: translateZ(0) scale(.6); filter: blur(1px); }
+      to   { opacity: 1;   transform: translateZ(0) scale(1.25); filter: blur(0); }
+    }
+    @keyframes drift {
+      0%   { transform: translateY(0) translateX(0) }
+      100% { transform: translateY(-110vh) translateX(30vw) }
+    }
+
+    /* ===== Counter Card (Glassy + Glossy) ===== */
+    .counter-wrap{
+      perspective: 1200px;
+    }
+
+    .counter {
+      position: relative;
+      text-align: center;
+      padding: 40px 68px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(120,0,0,0.55), rgba(60,0,0,0.45)),
+                  var(--panel-bg);
+      backdrop-filter: blur(8px) saturate(1.1);
+      -webkit-backdrop-filter: blur(8px) saturate(1.1);
+      transform-style: preserve-3d;
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+      will-change: transform;
+      isolation:isolate;
+    }
+
+    /* Gold “liquid” border using conic + mask for glossy rim */
+    .counter::before{
+      content:"";
+      position:absolute; inset:-4px;
+      border-radius: 28px;
+      background:
+        conic-gradient(from 180deg,
+          #fff 0 3deg, var(--gold-soft) 3deg 30deg, var(--gold) 30deg 120deg,
+          #b8860b 120deg 170deg, #fff8d1 170deg 200deg, var(--gold) 200deg 330deg, #fff 330deg 360deg);
+      filter: blur(.5px) saturate(1.1);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+              mask-composite: exclude;
+      padding: 4px;
+      box-shadow: 0 0 22px rgba(255,215,0,.55), inset 0 0 24px rgba(255,215,0,.25);
+      z-index:-1;
+    }
+
+    /* Inner glass gleam */
+    .counter::after{
+      content:"";
+      position:absolute; inset:0;
+      border-radius: 24px;
+      background:
+        radial-gradient(120% 60% at 50% -10%, rgba(255,255,255,.18), #0000 60%),
+        radial-gradient(60% 80% at 50% 120%, rgba(255, 215, 0, .08), #0000 60%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .counter:hover{
+      transform: translateZ(0) scale(1.03);
+      box-shadow: 0 16px 60px rgba(255, 215, 0, .25), 0 2px 0 rgba(255,255,255,.08) inset;
+      filter: brightness(1.04);
+    }
+
+    /* Moving “sheen” sweep */
+    .sheen{
+      position:absolute; inset:0; border-radius:24px; overflow:hidden; pointer-events:none;
+    }
+    .sheen::before{
+      content:"";
+      position:absolute; inset:-40%;
+      background:
+        linear-gradient(120deg, #0000 30%, rgba(255,255,255,.12) 48%, rgba(255,255,255,.5) 50%, rgba(255,255,255,.12) 52%, #0000 70%);
+      transform: translateX(-60%) rotate(10deg);
+      animation: sweep 5.5s ease-in-out infinite;
+      mix-blend-mode: screen;
+      filter: blur(.6px);
+    }
+    @keyframes sweep{
+      0%, 12%   { transform: translateX(-65%) rotate(10deg); }
+      40%       { transform: translateX(65%)  rotate(10deg); }
+      100%      { transform: translateX(110%) rotate(10deg); }
+    }
+
+    /* ===== Title ===== */
+    .title {
+      font-size: clamp(1.6rem, 2.5vw + 1rem, 3rem);
+      margin-bottom: 18px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-soft), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: .16em;
+      text-shadow: 0 0 16px rgba(255, 215, 0, 0.65);
+      position: relative;
+    }
+    .title .spark{
+      position:absolute; right:-.7ch; top:-.2em;
+      width: .85em; height: .85em; border-radius:50%;
+      background: radial-gradient(circle, #fff, #fff0 60%);
+      filter: drop-shadow(0 0 10px rgba(255,255,255,.9)) drop-shadow(0 0 18px rgba(255,215,0,.9));
+      animation: ping 2.2s ease-in-out infinite;
+    }
+    @keyframes ping{
+      0%{ transform: scale(.7); opacity: .9 }
+      70%{ transform: scale(1.2); opacity:.25 }
+      100%{ transform: scale(.7); opacity:.9 }
+    }
+
+    /* ===== Age Text ===== */
+    .time {
+      font-size: clamp(1.05rem, .9rem + 1vw, 1.6rem);
+      line-height: 2.2rem;
+      letter-spacing: .06em;
+      color: #fff3d0;
+      text-shadow: 0 0 12px rgba(255, 215, 0, 0.8);
+      font-weight: 700;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(1rem, .7rem + 1vw, 1.35rem);
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 0 12px #ffda44, 0 0 25px #ffda44;
+      letter-spacing: .12em;
+      animation: shimmer 3s infinite linear;
+      user-select:none;
+      white-space: nowrap;
+    }
+    @keyframes shimmer {
+      0%   { text-shadow: 0 0 12px var(--gold), 0 0 25px #ffda44; }
+      50%  { text-shadow: 0 0 20px var(--gold-soft), 0 0 40px var(--gold); }
+      100% { text-shadow: 0 0 12px var(--gold), 0 0 25px #ffda44; }
+    }
+
+    /* ===== Accessibility / Motion ===== */
+    @media (prefers-reduced-motion: reduce){
+      *{animation-duration:.01ms!important; animation-iteration-count:1!important}
+      .counter:hover{transform:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- Golden Sparkle Background -->
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="dust" id="dust" aria-hidden="true"></div>
+
+  <!-- Counter box (with sheen and 3D tilt) -->
+  <div class="counter-wrap">
+    <div class="counter" id="card" role="group" aria-labelledby="title">
+      <div class="sheen" aria-hidden="true"></div>
+      <div class="title" id="title">jiya's Live Age ⏳<span class="spark" aria-hidden="true"></span></div>
+      <div id="age" class="time" aria-live="polite">Loading…</div>
+    </div>
+  </div>
+
+  <div class="footer">JO ANNU TU AATLI MOTI THAI GAI</div>
+
+  <script>
+    // ===== Background particles =====
+    const starsContainer = document.getElementById("stars");
+    const dustContainer  = document.getElementById("dust");
+
+    // Create golden stars
+    const STAR_COUNT = 120;
+    for (let i = 0; i < STAR_COUNT; i++) {
+      const s = document.createElement("div");
+      const size = Math.random() * 2.8 + 1.2;
+      s.className = "star";
+      s.style.width = `${size}px`;
+      s.style.height = `${size}px`;
+      s.style.top = `${Math.random() * 100}%`;
+      s.style.left = `${Math.random() * 100}%`;
+      s.style.animationDuration = `${Math.random() * 6 + 3}s`;
+      s.style.animationDelay = `${Math.random() * 6}s`;
+      starsContainer.appendChild(s);
+    }
+
+    // Create drifting micro-dust
+    const SPECKS = 80;
+    for (let i = 0; i < SPECKS; i++) {
+      const d = document.createElement("div");
+      d.className = "speck";
+      d.style.left = `${Math.random() * 100}%`;
+      d.style.top = `${Math.random() * 100}%`;
+      d.style.animationDuration = `${14 + Math.random() * 12}s`;
+      d.style.animationDelay = `${Math.random() * 8}s`;
+      dustContainer.appendChild(d);
+    }
+
+    // ===== Date of Birth =====
+    const dob = new Date("2007-09-29T00:00:00");
+
+    function updateAge() {
+      const now = new Date();
+      let years = now.getFullYear() - dob.getFullYear();
+      let months = now.getMonth() - dob.getMonth();
+      let days = now.getDate() - dob.getDate();
+      let hours = now.getHours() - dob.getHours();
+      let minutes = now.getMinutes() - dob.getMinutes();
+      let seconds = now.getSeconds() - dob.getSeconds();
+
+      if (seconds < 0) { seconds += 60; minutes--; }
+      if (minutes < 0) { minutes += 60; hours--; }
+      if (hours < 0) { hours += 24; days--; }
+      if (days < 0) {
+        months--;
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+      if (months < 0) { months += 12; years--; }
+
+      document.getElementById("age").innerHTML =
+        `${years} Years<br>${months} Months<br>${days} Days<br>${hours} Hours<br>${minutes} Minutes<br>${seconds} Seconds`;
+    }
+    setInterval(updateAge, 1000);
+    updateAge();
+
+    // ===== Subtle 3D tilt + glare that follows the mouse =====
+    const card = document.getElementById('card');
+    let rect = card.getBoundingClientRect();
+
+    function setTilt(e){
+      const x = (e.clientX - rect.left) / rect.width;   // 0..1
+      const y = (e.clientY - rect.top)  / rect.height;  // 0..1
+      const rotY = (x - 0.5) * 12;  // left/right
+      const rotX = (0.5 - y) * 10;  // up/down
+      card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(0)`;
+      // dynamic glare via CSS var + sheen angle
+      card.style.setProperty('--mx', x);
+      card.style.setProperty('--my', y);
+      card.querySelector('.sheen').style.transform =
+        `translate(${(x - .5) * 8}px, ${(y - .5) * 8}px)`;
+    }
+
+    function resetTilt(){ card.style.transform = 'translateZ(0)'; }
+
+    card.addEventListener('mouseenter', () => { rect = card.getBoundingClientRect(); });
+    card.addEventListener('mousemove', setTilt);
+    card.addEventListener('mouseleave', resetTilt);
+
+    // ===== Focus-visible helper for keyboard users =====
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Tab') document.documentElement.classList.add('focus-outline');
+    });
+  </script>
+</body>
+</html>
